@@ -17,7 +17,7 @@ import parrot/internal/project
 import parrot/internal/shellout
 import simplifile.{Execute, FilePermissions, Read, Write}
 
-pub const sqlc_version = "1.31.1"
+pub const sqlc_version = "1.32.0"
 
 pub const download_base = "https://downloads.sqlc.dev/sqlc_" <> sqlc_version
 
