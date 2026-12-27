@@ -32,6 +32,28 @@ pub fn main() {
       option.None,
     ),
   ]) = sqlight.query(sql, on:, with:, expecting:)
+
+  let assert Ok(_) =
+    sqlight.exec(
+      "insert into posts (title, user_id) values ('a', 1), ('b', 2), ('c', 2)",
+      on,
+    )
+
+  // `sqlc.slice` expands to one placeholder per list item
+  let #(sql, with, expecting) = sql.posts_by_ids([2])
+  let with = list.map(with, parrot_to_sqlight)
+  let assert Ok([sql.PostsByIds(2), sql.PostsByIds(3)]) =
+    sqlight.query(sql, on:, with:, expecting:)
+
+  let #(sql, with, expecting) = sql.posts_by_ids([1, 2])
+  let with = list.map(with, parrot_to_sqlight)
+  let assert Ok([sql.PostsByIds(1), sql.PostsByIds(2), sql.PostsByIds(3)]) =
+    sqlight.query(sql, on:, with:, expecting:)
+
+  let #(sql, with, expecting) = sql.multiple_slices(["a", "b"], [1, 2])
+  let with = list.map(with, parrot_to_sqlight)
+  let assert Ok([sql.MultipleSlices(1), sql.MultipleSlices(2)]) =
+    sqlight.query(sql, on:, with:, expecting:)
 }
 
 fn parrot_to_sqlight(param: dev.Param) -> sqlight.Value {

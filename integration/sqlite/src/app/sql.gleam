@@ -190,7 +190,7 @@ pub type PostsByIds {
 }
 
 pub fn posts_by_ids(ids ids: List(Int)) {
-  let ids_slice = string.repeat(",?", list.length(ids))
+  let ids_slice = string.join(list.repeat("?", list.length(ids)), ",")
   let sql = "select id
 from posts
 where user_id in (" <> ids_slice <> ")"
@@ -207,7 +207,7 @@ pub type PostsByIdsAndTitle {
 }
 
 pub fn posts_by_ids_and_title(ids ids: List(Int), title title: String) {
-  let ids_slice = string.repeat(",?", list.length(ids))
+  let ids_slice = string.join(list.repeat("?", list.length(ids)), ",")
   let sql = "select id
 from posts
 where user_id in (" <> ids_slice <> ") and title = ?"
@@ -230,7 +230,7 @@ pub type PostsByIdsAndStatus {
 }
 
 pub fn posts_by_ids_and_status(title title: String, ids ids: List(Int)) {
-  let ids_slice = string.repeat(",?", list.length(ids))
+  let ids_slice = string.join(list.repeat("?", list.length(ids)), ",")
   let sql = "select id
 from posts
 where title = ? and user_id in (" <> ids_slice <> ")"
@@ -253,8 +253,8 @@ pub type MultipleSlices {
 }
 
 pub fn multiple_slices(titles titles: List(String), ids ids: List(Int)) {
-  let titles_slice = string.repeat(",?", list.length(titles))
-  let ids_slice = string.repeat(",?", list.length(ids))
+  let titles_slice = string.join(list.repeat("?", list.length(titles)), ",")
+  let ids_slice = string.join(list.repeat("?", list.length(ids)), ",")
   let sql = "select id
 from posts
 where title in (" <> titles_slice <> ") and user_id in (" <> ids_slice <> ")"
@@ -282,8 +282,8 @@ pub fn multiple_slices_and_argument(
   titles titles: List(String),
   ids ids: List(Int),
 ) {
-  let titles_slice = string.repeat(",?", list.length(titles))
-  let ids_slice = string.repeat(",?", list.length(ids))
+  let titles_slice = string.join(list.repeat("?", list.length(titles)), ",")
+  let ids_slice = string.join(list.repeat("?", list.length(ids)), ",")
   let sql = "select id
 from posts
 where user_id = ? and title in (" <> titles_slice <> ") and user_id in (" <> ids_slice <> ")"

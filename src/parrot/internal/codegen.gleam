@@ -490,9 +490,9 @@ pub fn gen_query_function(query: sqlc.Query, context: SQLC) {
         }
         "let "
         <> safe_name
-        <> "_slice = string.repeat(\",?\", list.length("
+        <> "_slice = string.join(list.repeat(\"?\", list.length("
         <> safe_name
-        <> "))"
+        <> ")), \",\")"
       })
       |> string.join("\n  ")
     False -> ""
